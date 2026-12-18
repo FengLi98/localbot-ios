@@ -6,6 +6,7 @@ struct PluginsView: View {
     @State private var creating = false
     @State private var editingPlugin: CustomPlugin?
     @State private var deletingPlugin: CustomPlugin?
+    @State private var showConsole = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -15,6 +16,15 @@ struct PluginsView: View {
                 actionTitle: "新建插件",
                 action: { creating = true }
             )
+            Button("控制台：安装 / 运行插件") {
+                showConsole = true
+            }
+            .buttonStyle(.plain)
+            .font(.system(size: 14.5, weight: .semibold))
+            .foregroundColor(.appAccent)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("内置插件")
@@ -59,6 +69,9 @@ struct PluginsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+        }
+        .fullScreenCover(isPresented: $showConsole) {
+            PluginConsoleView().environmentObject(store)
         }
         .sheet(isPresented: $creating) {
             PluginEditorView(plugin: nil)
